@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnHub - Mini E-Learning Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: white;
+            padding: 30px 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            margin-bottom: 40px;
+            border-radius: 8px;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        h1 {
+            color: #333;
+            font-size: 28px;
+        }
+
+        .back-btn {
+            display: none;
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: #5568d3;
+        }
+
+        .back-btn.active {
+            display: inline-block;
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .course-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .course-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .course-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            min-height: 120px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .course-header h2 {
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .course-header p {
+            font-size: 13px;
+            opacity: 0.9;
+        }
+
+        .course-content {
+            padding: 20px;
+        }
+
+        .lesson-count {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .progress-bar {
+            background: #e0e0e0;
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 15px;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+
+        .progress-text {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .view-btn {
+            width: 100%;
+            padding: 12px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: background 0.3s ease, transform 0.2s ease;
+        }
+
+        .view-btn:hover {
+            background: #5568d3;
+            transform: scale(1.02);
+        }
+
+        .view-btn:active {
+            transform: scale(0.98);
+        }
+
+        .course-detail {
+            display: none;
+        }
+
+        .course-detail.active {
+            display: block;
+        }
+
+        .detail-header {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .detail-header h2 {
+            color: #333;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .detail-header p {
+            color: #666;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        .lessons-section {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .lessons-section h3 {
+            color: #333;
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+
+        .lesson-item {
+            padding: 15px;
+            border: 1px solid #e0e0e0;
+            border-radius: 5px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            background: #fafafa;
+            transition: background 0.3s ease, border-color 0.3s ease;
+        }
+
+        .lesson-item:hover {
+            background: #f0f0f0;
+            border-color: #667eea;
+        }
+
+        .lesson-checkbox {
+            width: 20px;
+            height: 20px;
+            margin-right: 15px;
+            cursor: pointer;
+            accent-color: #667eea;
+        }
+
+        .lesson-name {
+            flex: 1;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .lesson-name.completed {
+            text-decoration: line-through;
+            color: #999;
+        }
+
+        .overall-progress {
+            margin-top: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 8px;
+            color: white;
+        }
+
+        .overall-progress h4 {
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .progress-bar-large {
+            background: rgba(255, 255, 255, 0.2);
+            height: 12px;
+            border-radius: 6px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .progress-fill-large {
+            background: white;
+            height: 100%;
+            border-radius: 6px;
+            transition: width 0.3s ease;
+        }
+
+        .progress-percentage {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .complete-course-btn {
+            width: 100%;
+            padding: 15px;
+            background: #28a745;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            margin-top: 20px;
+            transition: background 0.3s ease, transform 0.2s ease;
+        }
+
+        .complete-course-btn:hover {
+            background: #218838;
+            transform: scale(1.02);
+        }
+
+        .complete-course-btn:active {
+            transform: scale(0.98);
+        }
+
+        .complete-course-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            background: #28a745;
+            color: white;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-left: 10px;
+        }
+
+        .status-badge.in-progress {
+            background: #ffc107;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>LearnHub</h1>
+            <button class="back-btn" id="backBtn">← Back to Courses</button>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Home Page -->
+        <div id="homePage" class="active">
+            <div class="courses-grid" id="coursesGrid"></div>
+        </div>
+
+        <!-- Course Detail Page -->
+        <div id="coursePage" class="course-detail"></div>
+    </div>
+
+    <script>
+        const courses = [
+            {
+                id: 1,
+                title: 'JavaScript Basics',
+                description: 'Learn the fundamentals of JavaScript',
+                lessons: ['Variables & Data Types', 'Functions', 'DOM Manipulation', 'Events', 'Async/Await'],
+                completed: false,
+                completedLessons: []
+            },
+            {
+                id: 2,
+                title: 'HTML & CSS',
+                description: 'Master web page structure and styling',
+                lessons: ['HTML Basics', 'Semantic HTML', 'CSS Selectors', 'Flexbox', 'Grid Layout'],
+                completed: false,
+                completedLessons: []
+            },
+            {
+                id: 3,
+                title: 'React Fundamentals',
+                description: 'Build interactive UIs with React',
+                lessons: ['Components', 'JSX', 'State & Props', 'Hooks', 'Routing'],
+                completed: false,
+                completedLessons: []
+            },
+            {
+                id: 4,
+                title: 'Web Design',
+                description: 'Create beautiful and responsive websites',
+                lessons: ['Color Theory', 'Typography', 'Layout Design', 'UX Principles', 'Responsive Design'],
+                completed: false,
+                completedLessons: []
+            }
+        ];
+
+        const homePage = document.getElementById('homePage');
+        const coursePage = document.getElementById('coursePage');
+        const backBtn = document.getElementById('backBtn');
+        const coursesGrid = document.getElementById('coursesGrid');
+
+        function renderCourses() {
+            coursesGrid.innerHTML = courses.map(course => {
+                const progress = course.completedLessons.length;
+                const total = course.lessons.length;
+                const progressPercent = (progress / total) * 100;
+
+                return `
+                    <div class="course-card" onclick="viewCourse(${course.id})">
+                        <div class="course-header">
+                            <h2>${course.title}</h2>
+                            <p>${course.description}</p>
+                        </div>
+                        <div class="course-content">
+                            <div class="lesson-count">${total} lessons</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: ${progressPercent}%"></div>
+                            </div>
+                            <div class="progress-text">${progress}/${total} completed</div>
+                            <button class="view-btn">${course.completed ? '✓ Completed' : 'View Course'}</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function viewCourse(courseId) {
+            const course = courses.find(c => c.id === courseId);
+            if (!course) return;
+
+            const progress = course.completedLessons.length;
+            const total = course.lessons.length;
+            const progressPercent = (progress / total) * 100;
+
+            coursePage.innerHTML = `
+                <div class="detail-header">
+                    <div style="display: flex; align-items: center;">
+                        <h2>${course.title}</h2>
+                        <span class="status-badge ${course.completed ? '' : 'in-progress'}">
+                            ${course.completed ? 'Completed' : 'In Progress'}
+                        </span>
+                    </div>
+                    <p>${course.description}</p>
+                </div>
+
+                <div class="lessons-section">
+                    <h3>Lessons</h3>
+                    ${course.lessons.map((lesson, idx) => {
+                        const isCompleted = course.completedLessons.includes(idx);
+                        return `
+                            <div class="lesson-item">
+                                <input 
+                                    type="checkbox" 
+                                    class="lesson-checkbox" 
+                                    ${isCompleted ? 'checked' : ''}
+                                    onchange="toggleLesson(${courseId}, ${idx})"
+                                >
+                                <span class="lesson-name ${isCompleted ? 'completed' : ''}">${lesson}</span>
+                            </div>
+                        `;
+                    }).join('')}
+
+                    <div class="overall-progress">
+                        <h4>Course Progress</h4>
+                        <div class="progress-bar-large">
+                            <div class="progress-fill-large" style="width: ${progressPercent}%"></div>
+                        </div>
+                        <div class="progress-percentage">${progress}/${total} lessons completed (${Math.round(progressPercent)}%)</div>
+                    </div>
+
+                    <button 
+                        class="complete-course-btn" 
+                        onclick="completeCourse(${courseId})"
+                        ${progress < total ? 'disabled' : ''}
+                    >
+                        ${course.completed ? '✓ Course Completed' : 'Mark Course as Completed'}
+                    </button>
+                </div>
+            `;
+
+            homePage.classList.remove('active');
+            coursePage.classList.add('active');
+            backBtn.classList.add('active');
+        }
+
+        function toggleLesson(courseId, lessonIdx) {
+            const course = courses.find(c => c.id === courseId);
+            if (!course) return;
+
+            const index = course.completedLessons.indexOf(lessonIdx);
+            if (index > -1) {
+                course.completedLessons.splice(index, 1);
+            } else {
+                course.completedLessons.push(lessonIdx);
+            }
+
+            viewCourse(courseId);
+        }
+
+        function completeCourse(courseId) {
+            const course = courses.find(c => c.id === courseId);
+            if (!course) return;
+
+            if (course.completedLessons.length === course.lessons.length) {
+                course.completed = true;
+                renderCourses();
+                viewCourse(courseId);
+            }
+        }
+
+        function goBack() {
+            homePage.classList.add('active');
+            coursePage.classList.remove('active');
+            backBtn.classList.remove('active');
+        }
+
+        backBtn.addEventListener('click', goBack);
+        renderCourses();
+    </script>
+</body>
+</html>
